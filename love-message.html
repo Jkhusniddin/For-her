@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ffd6e8, #fff0f5);
+      color: #6b0f1a;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.3em;
+      animation: fadeIn 2s ease-in;
+    }
+
+    .message {
+      font-size: 1.5em;
+      max-width: 600px;
+      animation: fadeText 1s ease-in-out;
+      white-space: pre-wrap;
+      border-right: 2px solid #6b0f1a;
+      overflow: hidden;
+      width: 0;
+      animation: typing 8s steps(80, end) forwards, blink 0.7s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .heart {
+      font-size: 2em;
+      animation: pulse 1s infinite;
+      margin-top: 1em;
+      z-index: 10;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: red;
+      animation: float 6s linear infinite;
+      font-size: 20px;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    .final {
+      font-size: 2em;
+      color: #c2185b;
+      margin-top: 20px;
+      opacity: 0;
+      animation: appear 2s ease-in-out 9s forwards;
+    }
+
+    @keyframes appear {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey My Love 💕</h1>
+  <div class="message" id="message">
+Just wanted to say...
+
+You're the reason my days are brighter 🌞
+
+Your smile makes my heart dance 💃
+
+Even when I can't see you...
+You're always in my thoughts 🥹
+
+I’ll always choose you.
+Forever and ever. 💍
+  </div>
+  <div class="heart">❤️</div>
+  <div class="final">I love you so much 💖</div>
+
+  <!-- Floating hearts -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      let heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 5 + 3) + "s";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      heart.innerText = "❤️";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Optional: Background music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</body>
+</html>
